@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إلى حبيبتي ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ background:radial-gradient(circle at top,#541729,#16050d 75%);
+ color:white;text-align:center;
+ font-family:Georgia,serif;
+ display:flex;justify-content:center;align-items:center;
+ overflow-x:hidden;
+}
+main{width:92%;max-width:440px;padding:35px 12px}
+.star{position:fixed;background:white;border-radius:50%;
+ animation:shine 2s infinite alternate}
+@keyframes shine{to{opacity:.15}}
+.year{font-size:95px;color:#f5d9a1}
+.small{letter-spacing:5px;color:#e9c994}
+h1{font-size:30px}
+.timer{display:flex;gap:7px;direction:rtl}
+.unit{flex:1;background:#511c2c;border:1px solid #936071;
+ border-radius:10px;padding:12px 3px}
+.number{font-size:30px;color:#ffe8d4}
+.caption{font-size:13px;margin-top:7px}
+hr{border-color:#79505c;margin:28px 0}
+p{font-size:19px;line-height:2}
+button{background:#e8c58e;color:#35101b;border:0;
+ border-radius:30px;padding:13px 25px;font-size:17px;
+ margin:15px 0}
+#surprise{display:none}
+.heart{font-size:55px;animation:beat 1s infinite alternate}
+@keyframes beat{to{transform:scale(1.15)}}
+.photo{border:1px solid #b68a78;border-radius:15px;
+ padding:35px 10px;margin:15px 0;color:#e9c994}
+</style>
+</head>
+<body>
+<main>
+ <div class="year">2027</div>
+ <div class="small">A NEW YEAR WITH YOU</div>
+ <h1>العدّ التنازلي ❤️</h1>
+
+ <section id="clock">
+  <div class="timer">
+   <div class="unit"><div class="number" id="d">00</div><div class="caption">يوم</div></div>
+   <div class="unit"><div class="number" id="h">00</div><div class="caption">ساعة</div></div>
+   <div class="unit"><div class="number" id="m">00</div><div class="caption">دقيقة</div></div>
+   <div class="unit"><div class="number" id="s">00</div><div class="caption">ثانية</div></div>
+  </div>
+  <hr>
+  <p>كل ثانية تقرّبنا من مفاجأة صغيرة ليك ❤️</p>
+ </section>
+
+ <section id="surprise">
+  <div class="heart">❤️</div>
+  <h1>كل عام وإنتِ حبيبتي</h1>
+  <p>
+   يا أجمل صدفة وأحلى حكاية في حياتي...
+   نتمنى السنة الجديدة تكون مليانة فرحة
+   وراحة لقلبك، وتبقي ديما ضاحكة.
+   ربي يجمعنا في الحلال ويكتبنا لبعضنا.
+   نحبك برشا يا سمووحتي ❤️
+  </p>
+  <div class="photo">🌹 صورتنا الأولى هنا 🌹</div>
+  <div class="photo">💗 ذكرى أخرى من حكايتنا 💗</div>
+  <button onclick="playMusic()">شغّلي موسيقى حبّنا 🎵</button>
+  <audio id="music" src="music.mp3"></audio>
+  <p>من قلبي ليك، وإلى الأبد ❤️</p>
+  <div class="heart">💍</div>
+ </section>
+</main>
+
+<script>
+for(let i=0;i<65;i++){
+ let x=document.createElement("i");
+ x.className="star";
+ x.style.left=Math.random()*100+"%";
+ x.style.top=Math.random()*100+"%";
+ let z=Math.random()*3+1;
+ x.style.width=z+"px";x.style.height=z+"px";
+ document.body.appendChild(x);
+}
+const target=new Date("2027-01-01T00:00:00+01:00").getTime();
+function update(){
+ let t=target-Date.now();
+ if(t<=0){
+  document.getElementById("clock").style.display="none";
+  document.getElementById("surprise").style.display="block";
+  return;
+ }
+ document.getElementById("d").textContent=Math.floor(t/86400000);
+ document.getElementById("h").textContent=Math.floor(t/3600000)%24;
+ document.getElementById("m").textContent=Math.floor(t/60000)%60;
+ document.getElementById("s").textContent=Math.floor(t/1000)%60;
+}
+function playMusic(){
+ let a=document.getElementById("music");
+ a.play().catch(()=>alert("تأكدي من إضافة ملف الموسيقى للموقع"));
+}
+update();setInterval(update,1000);
+</script>
+</body>
+</html>
