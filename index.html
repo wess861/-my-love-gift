@@ -88,6 +88,109 @@ button{background:#e8c58e;color:#35101b;border:0;
   allowfullscreen>
 </iframe>
 
+ 
+<style>
+.secret-letter {
+  text-align: center;
+  direction: rtl;
+  margin: 35px 10px;
+  font-family: sans-serif;
+}
+.secret-letter h3 {
+  color: #e87991;
+}
+.secret-envelope {
+  margin: 25px auto;
+  width: 230px;
+  padding: 35px 10px;
+  background: #f6c6d2;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 5px 18px #0003;
+  transition: .5s;
+  font-size: 55px;
+}
+.secret-envelope:active {
+  transform: scale(.95);
+}
+.secret-paper {
+  display: none;
+  background: #fff8f3;
+  color: #563d42;
+  padding: 22px;
+  border-radius: 14px;
+  text-align: right;
+  line-height: 2;
+  font-size: 16px;
+  animation: letterOpen 1s ease;
+}
+.secret-paper h3 {
+  text-align: center;
+}
+.secret-letter.opened .secret-paper {
+  display: block;
+}
+.secret-letter.opened .secret-envelope {
+  transform: rotate(-5deg) scale(.9);
+}
+@keyframes letterOpen {
+  from {opacity:0; transform:translateY(25px);}
+  to {opacity:1; transform:translateY(0);}
+}
+</style>
+
+<div class="secret-letter" id="secretEnvelope">
+  <h3>💌 عندك رسالة سرّية يا شتشوووت</h3>
+  <p>رسالة من قلب إنسان يحبك برشا...</p>
+
+  <div class="secret-envelope"
+    onclick="document.getElementById('secretEnvelope').classList.toggle('opened')">
+    💌
+    <div style="font-size:15px;color:#70434e">
+      اضغطي هنا لفتح رسالتك ❤️
+    </div>
+  </div>
+
+  <div class="secret-paper">
+    <h3>إلى أغلى إنسانة عندي ❤️</h3>
+
+    ربي ميحرمنيش منك يا نور عيوني،
+    وربي يخليك ليا والله يهونها عليك
+    كيف ما هونتها عليا يا بنتي السمحة.
+
+    أنا راو والله نحبك، وراسي وراس بنتي
+    لا عندي غيرك في هالدنيا، وإنت تعرفي
+    اللي عندك بلاصة في قلبي ما يعوضهالك حد.
+
+    سامحيني في كل مرة وجعتك فيها،
+    وفي كل مرة كنت سبب في دموعك،
+    والله ما نقصدش يا بنتي المزيانة.
+
+    نحبك تعرفي اللي وجودك في حياتي
+    نعمة نحمد ربي عليها كل يوم.
+
+    نتمنى يجي نهار نفيق ونلقاك جنبي،
+    ونحمد ربي اللي جمعنا تحت سقف واحد
+    بالحلال.
+
+    نحب نكون سندك وقت تتعبي،
+    وفرحتك وقت تفرحي،
+    وكتفك وقت الدنيا تضيق بيك.
+
+    وإذا عندي أمنية مع العام الجديد،
+    فهي إن ربي يكتبك من نصيبي،
+    ونعيشوا عمرنا الكل مع بعضنا
+    بالمودة والرحمة والفرحة.
+
+    <h3>نحبك يا أغلى ما عندي 🫂💗💍</h3>
+
+    <p style="text-align:center">
+      موش عام جديد برك...
+      نتمنى يكون بداية عمر كامل معاك ❤️
+    </p>
+  </div>
+</div>
+
   <p>من قلبي ليك، وإلى الأبد ❤️</p>
   <div class="heart">💍</div>
  </section>
