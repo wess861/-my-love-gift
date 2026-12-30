@@ -137,6 +137,70 @@ button{background:#e8c58e;color:#35101b;border:0;
   from {opacity:0; transform:translateY(25px);}
   to {opacity:1; transform:translateY(0);}
 }
+ .love-counter {
+  direction: rtl;
+  text-align: center;
+  margin: 30px 10px;
+  padding: 22px 12px;
+  background: #fff3f6;
+  border: 1px solid #f2b7c7;
+  border-radius: 18px;
+  color: #70434e;
+}
+.love-counter h2 {
+  color: #e87991;
+}
+.love-time {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+  margin-top: 18px;
+}
+.love-unit {
+  background: white;
+  border-radius: 12px;
+  padding: 12px 3px;
+}
+.love-unit strong {
+  display: block;
+  font-size: 20px;
+  color: #e87991;
+}
+.love-unit span {
+  font-size: 12px;
+}
+ .love-counter {
+  direction: rtl;
+  text-align: center;
+  margin: 30px 10px;
+  padding: 22px 12px;
+  background: #fff3f6;
+  border: 1px solid #f2b7c7;
+  border-radius: 18px;
+  color: #70434e;
+}
+.love-counter h2 {
+  color: #e87991;
+}
+.love-time {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+  margin-top: 18px;
+}
+.love-unit {
+  background: white;
+  border-radius: 12px;
+  padding: 12px 3px;
+}
+.love-unit strong {
+  display: block;
+  font-size: 20px;
+  color: #e87991;
+}
+.love-unit span {
+  font-size: 12px;
+}
 </style>
 
 <div class="secret-letter" id="secretEnvelope">
@@ -149,8 +213,33 @@ button{background:#e8c58e;color:#35101b;border:0;
     <div style="font-size:15px;color:#70434e">
       اضغطي هنا لفتح رسالتك ❤️
     </div>
+   
+  </div>
+<div class="love-counter">
+  <h2>❤️ حكايتنا بدات ❤️</h2>
+  <p>من نهار 01 ماي 2024 وإنت في قلبي</p>
+
+  <div class="love-time">
+    <div class="love-unit">
+      <strong id="loveDays">0</strong>
+      <span>يوم</span>
+    </div>
+    <div class="love-unit">
+      <strong id="loveHours">00</strong>
+      <span>ساعة</span>
+    </div>
+    <div class="love-unit">
+      <strong id="loveMinutes">00</strong>
+      <span>دقيقة</span>
+    </div>
+    <div class="love-unit">
+      <strong id="loveSeconds">00</strong>
+      <span>ثانية</span>
+    </div>
   </div>
 
+  <p>وكل ثانية تزيد حكايتنا تكبر 🫂💗</p>
+</div>
   <div class="secret-paper">
     <h3>إلى أغلى إنسانة عندي ❤️</h3>
 
@@ -224,6 +313,23 @@ function playMusic(){
  a.play().catch(()=>alert("تأكدي من إضافة ملف الموسيقى للموقع"));
 }
 update();setInterval(update,1000);
+ function updateLoveCounter() {
+  const start = new Date(2024, 4, 1, 0, 0, 0);
+  const diff = Date.now() - start.getTime();
+
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor(diff / 3600000) % 24;
+  const minutes = Math.floor(diff / 60000) % 60;
+  const seconds = Math.floor(diff / 1000) % 60;
+
+  document.getElementById("loveDays").textContent = days;
+  document.getElementById("loveHours").textContent = String(hours).padStart(2,"0");
+  document.getElementById("loveMinutes").textContent = String(minutes).padStart(2,"0");
+  document.getElementById("loveSeconds").textContent = String(seconds).padStart(2,"0");
+}
+
+updateLoveCounter();
+setInterval(updateLoveCounter, 1000);
 </script>
 </body>
 </html>
